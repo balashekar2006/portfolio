@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "balashekarportfolio",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/.*/**",
+      "**/node_modules/**",
+      "SETUP.md",
+      "firestore.rules"
+    ]
+  }
+}

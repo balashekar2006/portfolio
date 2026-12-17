@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin</title>
+<style>
+:root{--bg:#0e0f13;--card:#171a21;--ink:#ece7de;--mut:#8d8a84;--acc:#f2b84b;--line:#262a33}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+#login,#app{display:none}#login{min-height:100vh;place-items:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+#login .box{width:340px;display:grid;gap:12px}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:10px;border-radius:8px;font:inherit}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+button{background:var(--acc);border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer;color:#111}
+button.g{background:none;border:1px solid var(--line);color:var(--ink)}
+#app{grid-template-columns:210px 1fr;min-height:100vh}
+aside{border-right:1px solid var(--line);padding:16px;position:sticky;top:0;height:100vh;overflow:auto}
+aside a{display:block;padding:8px 10px;border-radius:8px;color:var(--mut);cursor:pointer}
+aside a.on,aside a:hover{background:var(--card);color:var(--acc)}
+main{padding:26px;max-width:960px}h2{margin-bottom:16px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:18px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.k b{font-size:28px;display:block;color:var(--acc)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mut)}
+.wrap{overflow-x:auto}.row{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;display:grid;gap:2px}
+.mediabox{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:12px}
+.mediabox>b{font-size:12px;color:var(--mut);display:block;margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:110px 1fr 1fr 30px;gap:6px;margin-bottom:6px}
+.mrow select,.mrow input{padding:6px;font-size:12px}
+.bt{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.dot{display:inline-block;width:9px;height:9px;background:#3ddc84;border-radius:50%;margin-right:6px}
+#msg{position:fixed;bottom:18px;right:18px;background:var(--acc);color:#111;padding:10px 16px;border-radius:8px;display:none}
+@media(max-width:760px){#app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px}}
+</style></head><body>
+<div id="login"><form class="box" id="lf"><h2>Admin sign in</h2><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Password" required><button>Sign in</button><small id="le" style="color:#f66"></small></form></div>
+<div id="app"><aside><b style="color:var(--acc)">Portfolio Admin</b><p style="font-size:12px;color:var(--mut);margin:4px 0 14px"><span class="dot"></span><span id="up">live</span></p><nav id="nav"></nav>
+<a href="index.html" target="_blank" style="margin-top:14px">↗ View site</a><a id="lo">Sign out</a></aside><main id="main"></main></div>
+<div id="msg"></div>
+<script type="module">
+import {auth,db,DEFAULTS} from "./firebase-config.js";
+import {signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import {doc,getDoc,setDoc,collection,query,orderBy,limit,onSnapshot,getCountFromServer,where,Timestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const ADMIN_EMAIL="balashekar202@gmail.com"; // must match the email in firestore.rules
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ref=doc(db,"site","content");let data,tab="dash",rows=[],live={v:[],e:[],l:[]},cnt={};
+// Section definitions: [key,label,type]  type: t=text, a=textarea, n=number
+const S={
+ profile:{label:"Profile",f:[["name","Name"],["role","Role / title"],["tagline","Tagline","a"],["photo","Photo file or URL"]]},
+ about:{label:"About",f:[["about","About me","a"]]},
+ skills:{label:"Skills",list:1,media:1,f:[["name","Skill"],["level","Level (0-100)","n"],["slug","Page URL (leave blank to auto-fill)"],["story","Skill journey / detailed story","a"]],add:{name:"",level:70,slug:"",story:"",media:[]}},
+ projects:{label:"Projects",list:1,media:1,f:[["title","Title"],["desc","Short description","a"],["tech","Tech used"],["live","Live link"],["github","GitHub link"],["slug","Page URL (leave blank to auto-fill)"],["story","Detailed project story","a"]],add:{title:"",desc:"",tech:"",live:"",github:"",slug:"",story:"",media:[]}},
+ experience:{label:"Experience & Education",list:1,f:[["title","Title"],["org","Organisation"],["period","Period"],["desc","Details","a"]]},
+ certs:{label:"Certifications",list:1,f:[["title","Title"],["org","Issuer"],["year","Year"]]},
+ testimonials:{label:"Testimonials",list:1,f:[["text","Quote","a"],["author","Who said it"]]},
+ contact:{label:"Contact & Socials",obj:"contact",f:[["email","Email"],["phone","Phone"],["github","GitHub URL"],["linkedin","LinkedIn URL"],["resume","Resume PDF link"]]}
+};
+const toast=t=>{const m=$("#msg");m.textContent=t;m.style.display="block";setTimeout(()=>m.style.display="none",2000)};
+$("#lf").onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,$("#em").value,$("#pw").value)}catch{$("#le").textContent="Wrong email or password"}};
+$("#lo").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+  const ok=u&&u.email===ADMIN_EMAIL;
+  $("#login").style.display=ok?"none":"grid";$("#app").style.display=ok?"grid":"none";
+  if(u&&!ok){signOut(auth);return}
+  if(!ok)return;
+  const s=await getDoc(ref);data={...DEFAULTS,...(s.exists()?s.data():{})};if(!s.exists())await setDoc(ref,data);
+  $("#nav").innerHTML=[["dash","📊 Dashboard"],["vis","👥 Visitors"],["lead","✉️ Leads"],...Object.entries(S).map(([k,v])=>[k,v.label]),["maint","🛠 Maintenance"]].map(([k,l])=>`<a data-k="${k}">${l}</a>`).join("");
+  $("#nav").onclick=e=>{if(e.target.dataset.k){tab=e.target.dataset.k;show()}};
+  const feed=(c,k,n)=>onSnapshot(query(collection(db,c),orderBy("ts","desc"),limit(n)),s=>{live[k]=s.docs.map(d=>({id:d.id,...d.data()}));if(["dash","vis","lead"].includes(tab))show(true)});
+  feed("visits","v",100);feed("events","e",100);feed("leads","l",100);
+  refresh();setInterval(refresh,5000);show();
+});
+// Auto-refresh every 5 seconds: counters + live lists
+async function refresh(){
+  const c=n=>getCountFromServer(collection(db,n)).then(r=>r.data().count).catch(()=>0),t0=new Date();t0.setHours(0,0,0,0);
+  const today=getCountFromServer(query(collection(db,"visits"),where("ts",">=",Timestamp.fromDate(t0)))).then(r=>r.data().count).catch(()=>0);
+  [cnt.views,cnt.clicks,cnt.leads,cnt.today]=await Promise.all([c("visits"),c("events"),c("leads"),today]);
+  $("#up").textContent="updated "+new Date().toLocaleTimeString();
+  if(["dash","vis","lead"].includes(tab))show(true);
+}
+const T=x=>x?.toDate?x.toDate().toLocaleString():"just now";
+const by=(a,k)=>Object.entries(a.reduce((o,x)=>(o[x[k]||"?"]=(o[x[k]||"?"]||0)+1,o),{})).sort((a,b)=>b[1]-a[1]);
+const tbl=(h,r)=>`<div class="wrap"><table><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")||`<tr><td colspan=9>Nothing yet</td></tr>`}</table></div>`;
+function show(soft){
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.k==tab));
+  const m=$("#main");
+  if(tab=="dash"){const now=Date.now(),act=live.v.filter(v=>v.ts&&now-v.ts.toMillis()<3e5).length;
+    m.innerHTML=`<h2>Dashboard</h2><div class="k"><div>Total views<b>${cnt.views??"…"}</b></div><div>Today<b>${cnt.today??"…"}</b></div><div>Active (5 min)<b>${act}</b></div><div>Clicks<b>${cnt.clicks??"…"}</b></div><div>Leads<b>${cnt.leads??"…"}</b></div></div>
+    <div class="box" style="margin-bottom:14px"><b>Top clicks</b>${tbl(["Item","Clicks"],by(live.e,"label"))}</div>
+    <div class="box"><b>Live activity</b>${tbl(["When","What"],[...live.v.slice(0,8).map(v=>[T(v.ts),`Visit from ${v.city||""} ${v.country} (${v.device})`]),...live.e.slice(0,8).map(v=>[T(v.ts),"Click: "+v.label]),...live.l.slice(0,4).map(v=>[T(v.ts),"Lead: "+v.name])].sort((a,b)=>b[0]>a[0]?1:-1))}</div>`;}
+  else if(tab=="vis"){m.innerHTML=`<h2>Visitors</h2><div class="k"><div>Countries<b>${by(live.v,"country").length}</b></div><div>Mobile<b>${live.v.filter(v=>v.device=="Mobile").length}</b></div><div>Returning<b>${live.v.filter(v=>v.returning).length}</b></div></div>`+tbl(["Time","Country","City","Device","Browser","Source","Returning"],live.v.map(v=>[T(v.ts),v.country,v.city,v.device,v.browser,v.referrer,v.returning?"Yes":"New"]))}
+  else if(tab=="lead"){m.innerHTML=`<h2>Leads</h2>`+tbl(["Time","Name","Email","Message"],live.l.map(v=>[T(v.ts),v.name,v.email,v.message]))}
+  else if(soft)return;
+  else if(tab=="maint"){const on=data.maintenance?.on;m.innerHTML=`<h2>Maintenance mode</h2><div class="box"><p>Status: <b>${on?"ON: visitors see the maintenance page":"OFF: site is live"}</b></p><label>Message shown to visitors</label><textarea id="mm" rows="3">${esc(data.maintenance?.message)}</textarea><div class="bt"><button id="mt">${on?"Turn OFF (go live)":"Turn ON"}</button><button class="g" id="ms">Save message</button></div></div>`;
+    const save=async v=>{data.maintenance={on:v,message:$("#mm").value};await setDoc(ref,{maintenance:data.maintenance},{merge:true});toast("Saved, live now");show()};
+    $("#mt").onclick=()=>save(!on);$("#ms").onclick=()=>save(!!on)}
+  else editor();
+}
+function editor(){
+  const c=S[tab],m=$("#main");
+  if(!c.list){const src=c.obj?data[c.obj]||{}:data;
+    m.innerHTML=`<h2>${c.label}</h2><div class="box">${c.f.map(([k,l,t])=>`<label>${l}</label>${t=="a"?`<textarea id="f_${k}" rows="6">${esc(src[k])}</textarea>`:`<input id="f_${k}" value="${esc(src[k])}">`}`).join("")}<div class="bt"><button id="sv">Save</button></div></div>`;
+    $("#sv").onclick=async()=>{const v=Object.fromEntries(c.f.map(([k])=>[k,$("#f_"+k).value]));
+      if(c.obj){data[c.obj]=v;await setDoc(ref,{[c.obj]:v},{merge:true})}else{Object.assign(data,v);await setDoc(ref,v,{merge:true})}toast("Saved, live on your site")}}
+  else{rows=structuredClone(data[tab]||[]);drawList()}
+}
+const slugify=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+const MTYPES=[["image","Image"],["video","Video file"],["youtube","YouTube"],["instagram","Instagram"],["link","External link"]];
+function mediaHtml(i,media){
+  return `<div class="mediabox"><b>Photos / Videos</b>${(media||[]).map((mm,j)=>`<div class="mrow" data-ri="${i}" data-mj="${j}">
+    <select data-mf="type">${MTYPES.map(([v,l])=>`<option value="${v}" ${mm.type==v?"selected":""}>${l}</option>`).join("")}</select>
+    <input data-mf="url" placeholder="URL" value="${esc(mm.url)}">
+    <input data-mf="caption" placeholder="Caption (optional)" value="${esc(mm.caption)}">
+    <button class="g" data-ma="rm" data-ri="${i}" data-mj="${j}">✕</button></div>`).join("")}
+    <button class="g" data-ma="add" data-ri="${i}">+ Add photo/video</button></div>`;
+}
+function drawList(){
+  const c=S[tab],m=$("#main");
+  m.innerHTML=`<h2>${c.label}</h2>${rows.map((r,i)=>`<div class="row" data-i="${i}">${c.f.map(([k,l,t])=>`<label>${l}</label>${t=="a"?`<textarea data-k="${k}" rows="3">${esc(r[k])}</textarea>`:`<input data-k="${k}" ${t=="n"?'type="number"':""} value="${esc(r[k])}">`}`).join("")}${c.media?mediaHtml(i,r.media):""}<div class="bt"><button class="g" data-a="up">↑</button><button class="g" data-a="dn">↓</button><button class="g" data-a="rm">Delete</button></div></div>`).join("")}<div class="bt"><button class="g" id="ad">+ Add</button><button id="sv">Save all</button></div>`;
+  m.oninput=e=>{
+    if(e.target.dataset.mf){const mr=e.target.closest(".mrow"),ri=+mr.dataset.ri,mj=+mr.dataset.mj;rows[ri].media[mj][e.target.dataset.mf]=e.target.value;return}
+    const i=e.target.closest(".row")?.dataset.i;if(i!=null)rows[i][e.target.dataset.k]=e.target.value};
+  m.onclick=async e=>{
+    if(e.target.dataset.ma=="add"){const ri=+e.target.dataset.ri;rows[ri].media=rows[ri].media||[];rows[ri].media.push({type:"image",url:"",caption:""});drawList();return}
+    if(e.target.dataset.ma=="rm"){const ri=+e.target.dataset.ri,mj=+e.target.dataset.mj;rows[ri].media.splice(mj,1);drawList();return}
+    const a=e.target.dataset.a,i=+e.target.closest(".row")?.dataset.i;
+    if(a=="rm"){rows.splice(i,1);drawList()}
+    if(a=="up"&&i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];drawList()}
+    if(a=="dn"&&i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];drawList()}
+    if(e.target.id=="ad"){rows.push(structuredClone(c.add)||Object.fromEntries(c.f.map(([k])=>[k,""])));drawList()}
+    if(e.target.id=="sv"){
+      if(c.media)rows.forEach(r=>{if(!r.slug)r.slug=slugify(r.name||r.title)});
+      data[tab]=rows;await setDoc(ref,{[tab]:rows},{merge:true});toast("Saved, live on your site")}};
+}
+</script></body></html>

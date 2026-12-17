@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balashekar | Portfolio</title>
+<meta name="description" content="Portfolio of Balashekar, Java developer and AI & Data Science student.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f13;--card:#171a21;--ink:#ece7de;--mut:#8d8a84;--acc:#f2b84b;--line:#262a33}
+[data-t=light]{--bg:#f6f1e7;--card:#fffdf8;--ink:#1c1b19;--mut:#6b675f;--acc:#b8620a;--line:#ddd5c4}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 'Space Grotesk',sans-serif;transition:.3s}
+body.locked>:not(#maint){display:none}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.1}
+a{color:inherit}.w{max-width:1000px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:9}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav b{font:24px 'Instrument Serif',serif}nav div{display:flex;gap:20px;font-size:14px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--acc)}
+button{font:inherit;cursor:pointer}.ic{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:2px 8px}
+.hero{padding:90px 0 60px}.hero .w{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,84px)}.hero h1 i{color:var(--acc)}
+.role{color:var(--acc);margin:14px 0 6px;font-weight:500}.tag{color:var(--mut);max-width:480px}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px 28px 100px 28px;border:1px solid var(--line)}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:11px 22px;border-radius:99px;background:var(--acc);color:#111;text-decoration:none;font-weight:700;border:0}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+section.s{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:40px;margin-bottom:28px}section h2 small{font:13px 'Space Grotesk';color:var(--acc);display:block;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.abt{white-space:pre-line;max-width:720px;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s}
+.c:hover{transform:translateY(-4px);border-color:var(--acc)}.c p{color:var(--mut);font-size:15px}
+.tech{font-size:12px;color:var(--acc);margin:8px 0}.c a{color:var(--acc);font-size:14px;margin-right:14px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.dl{display:inline-block;margin-top:12px;color:var(--acc);text-decoration:none;font-weight:700;font-size:14px}.dl:hover{text-decoration:underline}
+.tl{border-left:2px solid var(--line);padding-left:22px}.tl div{margin-bottom:26px}.tl small{color:var(--acc)}.tl p,.tl span{color:var(--mut)}
+q{display:block;font:24px/1.4 'Instrument Serif',serif}.c q+p{margin-top:8px}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;font:inherit}
+.soc{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+footer{padding:36px 0;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+#maint{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:var(--bg);z-index:99}
+#maint[hidden]{display:none}#maint h1{font-size:56px}#maint p{color:var(--mut);margin-top:12px}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
+@media(max-width:700px){.hero .w{grid-template-columns:1fr}.hero img{max-width:220px;order:-1}nav div a.h{display:none}}
+</style></head>
+<body>
+<div id="maint" hidden><div><h1>Under maintenance</h1><p id="mmsg"></p></div></div>
+<nav><div class="w"><b id="nm"></b><div>
+<a class="h" href="#about">About</a><a class="h" href="#skills">Skills</a><a class="h" href="#projects">Projects</a><a class="h" href="#experience">Experience</a><a href="#contact">Contact</a>
+<button class="ic" id="th" aria-label="Toggle theme">◐</button></div></div></nav>
+
+<header class="hero"><div class="w"><div>
+<h1>Hi, I'm <i id="h1"></i></h1><div class="role" id="role"></div><p class="tag" id="tag"></p>
+<a class="btn" href="#contact" data-track="hero-contact">Let's talk</a><a class="btn o" id="res" hidden data-track="resume" target="_blank" rel="noopener">Resume ↓</a>
+</div><img id="ph" alt="Portrait"></div></header>
+
+<section class="s rv" id="about"><div class="w"><h2><small>01 — About</small>Who I am</h2><p class="abt" id="abt"></p></div></section>
+<section class="s rv" id="skills"><div class="w"><h2><small>02 — Skills</small>What I work with</h2><div class="g" id="sk"></div></div></section>
+<section class="s rv" id="projects"><div class="w"><h2><small>03 — Projects</small>Things I've built</h2><div class="g" id="pr"></div></div></section>
+<section class="s rv" id="experience"><div class="w"><h2><small>04 — Journey</small>Experience & education</h2><div class="tl" id="ex"></div></div></section>
+<section class="s rv" id="certs"><div class="w"><h2><small>05 — Certifications</small>Credentials</h2><div class="g" id="ce"></div></div></section>
+<section class="s rv" id="tes"><div class="w"><h2><small>06 — Kind words</small>What people say</h2><div class="g" id="te"></div></div></section>
+<section class="s rv" id="contact"><div class="w"><h2><small>07 — Contact</small>Let's work together</h2>
+<form id="f"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="4" placeholder="Message" required></textarea>
+<button class="btn" style="margin:0">Send message</button><span id="fs"></span></form>
+<div class="soc" id="soc"></div></div></section>
+<footer>Thanks for visiting. Built by <span id="fn"></span></footer>
+
+<script type="module">
+import {db,DEFAULTS} from "./firebase-config.js";
+import {doc,onSnapshot,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+// Paste the access key that web3forms.com emails to you
+const WEB3FORMS_KEY="b3467153-4fed-4565-854a-d3e297f782b3";
+
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const log=(c,o)=>addDoc(collection(db,c),{...o,ts:serverTimestamp()}).catch(()=>{});
+const list=(id,arr,fn)=>{const el=$(id);el.innerHTML=(arr||[]).map(fn).join("");el.closest("section").hidden=!(arr||[]).length};
+const lnk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-track="${esc(t)}">${t} ↗</a>`:"";
+function render(d){
+  d={...DEFAULTS,...d};d.contact={...DEFAULTS.contact,...d.contact};const m=d.maintenance||{};
+  $("#maint").hidden=!m.on;document.body.classList.toggle("locked",!!m.on);$("#mmsg").textContent=m.message||"";
+  document.title=d.name+" | Portfolio";$("#nm").textContent=$("#fn").textContent=d.name;$("#h1").textContent=d.name;
+  $("#role").textContent=d.role;$("#tag").textContent=d.tagline;$("#ph").src=d.photo||"profile.jpg";$("#abt").textContent=d.about;
+  const r=$("#res");r.hidden=!d.contact.resume;r.href=d.contact.resume||"#";
+  const slug=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+  list("#sk",d.skills,s=>`<div class="c"><b>${esc(s.name)}</b><div class="bar"><i style="width:${+s.level||0}%"></i></div>${(s.story||(s.media||[]).length)?`<a class="dl" href="skill.html?id=${esc(s.slug||slug(s.name))}" data-track="skill-${esc(s.name)}">View Skill Journey →</a>`:""}</div>`);
+  list("#pr",d.projects,p=>`<div class="c"><h3>${esc(p.title)}</h3><div class="tech">${esc(p.tech)}</div><p>${esc(p.desc)}</p><div style="margin-top:12px">${lnk(p.live,"Live")}${lnk(p.github,"Code")}</div>${(p.story||(p.media||[]).length)?`<a class="dl" href="project.html?id=${esc(p.slug||slug(p.title))}" data-track="project-${esc(p.title)}">View Project Details →</a>`:""}</div>`);
+  list("#ex",d.experience,e=>`<div><small>${esc(e.period)}</small><h3>${esc(e.title)}</h3><span>${esc(e.org)}</span><p>${esc(e.desc)}</p></div>`);
+  list("#ce",d.certs,c=>`<div class="c"><b>${esc(c.title)}</b><p>${esc(c.org)} · ${esc(c.year)}</p></div>`);
+  list("#te",d.testimonials,t=>`<div class="c"><q>${esc(t.text)}</q><p>${esc(t.author)}</p></div>`);
+  const c=d.contact;$("#soc").innerHTML=[["Email","mailto:"+c.email],["Phone","tel:"+c.phone],["GitHub",c.github],["LinkedIn",c.linkedin]].filter(x=>x[1]&&x[1]!="mailto:"&&x[1]!="tel:").map(x=>`<a href="${esc(x[1])}" data-track="${x[0]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join("");
+}
+render({});
+// Live content: updates instantly when you save in admin (no reload needed)
+onSnapshot(doc(db,"site","content"),s=>render(s.exists()?s.data():{}),()=>{});
+
+// Theme
+const t=localStorage.t||"dark";document.body.dataset.t=t;document.documentElement.dataset.t=t;
+$("#th").onclick=()=>{const n=document.documentElement.dataset.t=="light"?"dark":"light";document.documentElement.dataset.t=document.body.dataset.t=n;localStorage.t=n};
+
+// Click tracking
+document.addEventListener("click",e=>{const a=e.target.closest("[data-track]");if(a)log("events",{type:"click",label:a.dataset.track})});
+
+// Contact form -> email (Web3Forms) + leads (Firestore backup)
+$("#f").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target,btn=form.querySelector("button"),status=$("#fs");
+  const {name,email,message}=Object.fromEntries(new FormData(form));
+  btn.disabled=true;status.textContent="Sending...";
+
+  // Save a backup copy without making the visitor wait for it
+  const saved=addDoc(collection(db,"leads"),{name,email,message,ts:serverTimestamp()}).then(()=>true,()=>false);
+
+  let mailed=false;
+  try{
+    const res=await fetch("https://api.web3forms.com/submit",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:"New portfolio message from "+name,name,email,message})
+    });
+    const data=await res.json();
+    mailed=data.success;
+    if(!mailed)console.error("Web3Forms:",data.message);
+  }catch(err){console.error("Email failed:",err)}
+
+  if(mailed||await saved){form.reset();status.textContent="Sent! I'll get back to you soon."}
+  else status.textContent="Couldn't send. Please email me directly.";
+  btn.disabled=false;
+};
+
+// Visit tracking (once per session)
+(async()=>{if(sessionStorage.v)return;sessionStorage.v=1;let g={};
+  try{g=await (await fetch("https://ipapi.co/json/")).json()}catch{}
+  const ua=navigator.userAgent,ret=!!localStorage.vid;localStorage.vid=localStorage.vid||Math.random().toString(36).slice(2);
+  log("visits",{country:g.country_name||"Unknown",city:g.city||"",vid:localStorage.vid,returning:ret,referrer:document.referrer||"Direct",
+    browser:/edg/i.test(ua)?"Edge":/chrome/i.test(ua)?"Chrome":/firefox/i.test(ua)?"Firefox":/safari/i.test(ua)?"Safari":"Other",
+    device:/ipad|tablet/i.test(ua)?"Tablet":/mobile|android|iphone/i.test(ua)?"Mobile":"Desktop",screen:innerWidth+"x"+innerHeight})})();
+
+// Scroll reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.1});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+</script></body></html>

@@ -1,0 +1,4 @@
+.history/
+.firebase/
+node_modules/
+*.log

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-t=light]{--bg:#f6f1e7;--card:#fffdf8;--ink:#1c1b19;--mut:#6b675f;--acc:#b8620a;--line:#ddd5c4}
+[data-t=dark]{--bg:#0e0f13;--card:#171a21;--ink:#ece7de;--mut:#8d8a84;--acc:#f2b84b;--line:#262a33}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.7 'Space Grotesk',sans-serif}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.15}
+a{color:inherit}.w{max-width:760px;margin:auto;padding:40px 24px 80px}
+.back{color:var(--acc);text-decoration:none;font-weight:700;display:inline-block;margin-bottom:26px}
+h1{font-size:clamp(36px,6vw,56px)}.tech{color:var(--acc);font-size:14px;margin:10px 0 6px}
+.desc{color:var(--mut);margin-bottom:10px}.res{margin-bottom:10px}
+.links{margin:14px 0 30px}.links a{color:var(--acc);text-decoration:none;font-weight:700;margin-right:20px}
+.story{white-space:pre-line;color:var(--mut);font-size:17px;margin-bottom:34px}
+.media{display:grid;gap:22px}.media img,.media video{width:100%;border-radius:14px;border:1px solid var(--line)}
+.media iframe{width:100%;border:1px solid var(--line);border-radius:14px;aspect-ratio:16/9}
+.media .ig iframe{aspect-ratio:auto;min-height:600px}
+.cap{color:var(--mut);font-size:13px;margin-top:6px}
+.btn{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:99px;background:var(--acc);color:#111;text-decoration:none;font-weight:700}
+.empty{color:var(--mut)}
+</style></head>
+<body>
+<script>document.documentElement.dataset.t=localStorage.t||"light"</script><div class="w">
+<a class="back" href="index.html#projects">← Back to portfolio</a>
+<h1 id="t">Loading…</h1><div class="tech" id="tech"></div><p class="desc" id="desc"></p><p class="res" id="rs" hidden></p>
+<div class="links" id="links"></div>
+<p class="story" id="story"></p>
+<div class="media" id="media"></div>
+</div>
+<script type="module">
+import {db} from "./firebase-config.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+const resolveImg=async u=>{if(!u||!u.startsWith("img:"))return u;try{const x=await getDoc(doc(db,"images",u.slice(4)));return x.exists()?x.data().data:""}catch{return ""}};
+const hydrate=()=>document.querySelectorAll("img[data-src]").forEach(async i=>{const u=await resolveImg(i.dataset.src);if(u)i.src=u});
+const id=new URLSearchParams(location.search).get("id");
+function ytId(u){const m=(u||"").match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?m[1]:null}
+function mediaCard(m){
+  if(m.type=="image")return `<div><img data-src="${esc(m.url)}" alt=""></div>`;
+  if(m.type=="video")return `<div><video src="${esc(m.url)}" controls></video></div>`;
+  if(m.type=="youtube"){const y=ytId(m.url);return y?`<div><iframe src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen title="video"></iframe></div>`:""}
+  if(m.type=="instagram")return `<div class="ig"><iframe src="${esc(m.url).replace(/\/$/,"")}/embed" allowfullscreen title="Instagram post"></iframe></div>`;
+  return `<div><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">View</a></div>`;
+}
+(async()=>{
+  const s=await getDoc(doc(db,"site","content"));
+  const d=s.exists()?s.data():{};if(/^#[0-9a-f]{6}$/i.test(d.settings?.accent))document.documentElement.style.setProperty("--acc",d.settings.accent);
+  const item=(d.projects||[]).find(x=>(x.slug||slug(x.title))===id);
+  if(!item){$("#t").textContent="Project not found";$("#story").innerHTML='<span class="empty">This project page doesn\'t exist or was removed.</span>';return}
+  document.title=item.title+" | Project";$("#t").textContent=item.title;$("#tech").textContent=item.tech||"";$("#desc").textContent=item.desc||"";if(item.result){$("#rs").hidden=false;$("#rs").textContent="Result: "+item.result}
+  $("#links").innerHTML=[["Live",item.live],["Code",item.github]].filter(x=>x[1]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
+  $("#story").textContent=item.story||"";
+  const media=item.media||[];
+  $("#media").innerHTML=media.length?media.map(m=>mediaCard(m)+(m.caption?`<p class="cap">${esc(m.caption)}</p>`:"")).join(""):(item.story?"":'<span class="empty">No photos or videos added yet.</span>');
+hydrate();
+})();
+</script></body></html>

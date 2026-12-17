@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balashekar | Portfolio</title>
+<meta name="description" content="Portfolio of Balashekar, Java developer and AI & Data Science student.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Grotesk:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root,[data-t=light]{--bg:#f6f1e7;--card:#fffdf8;--ink:#1c1b19;--mut:#6b675f;--acc:#b8620a;--line:#ddd5c4}
+[data-t=dark]{--bg:#0e0f13;--card:#171a21;--ink:#ece7de;--mut:#8d8a84;--acc:#f2b84b;--line:#262a33}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 'Space Grotesk',sans-serif;transition:.3s}
+body.locked>:not(#maint){display:none}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.1}
+a{color:inherit}.w{max-width:1000px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:9}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav b{font:24px 'Instrument Serif',serif}nav div{display:flex;gap:20px;font-size:14px;align-items:center;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--acc)}
+button{font:inherit;cursor:pointer}.ic{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:2px 8px}
+.hero{padding:90px 0 60px}.hero .w{display:grid;grid-template-columns:1fr 240px;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,84px)}.hero h1 i{color:var(--acc)}
+.role{color:var(--acc);margin:14px 0 6px;font-weight:500}.tag{color:var(--mut);max-width:480px}
+.hero img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.btn{display:inline-block;margin:22px 10px 0 0;padding:11px 22px;border-radius:99px;background:var(--acc);color:#111;text-decoration:none;font-weight:700;border:0}
+.btn.o{background:none;color:var(--ink);border:1px solid var(--line)}
+section.s{padding:64px 0;border-top:1px solid var(--line)}
+section h2{font-size:40px;margin-bottom:28px}section h2 small{font:13px 'Space Grotesk';color:var(--acc);display:block;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
+.abt{white-space:pre-line;max-width:720px;color:var(--mut)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s}
+.c:hover{transform:translateY(-4px);border-color:var(--acc)}.c p{color:var(--mut);font-size:15px}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tech span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 8px;color:var(--acc)}.c .res{color:var(--ink);margin-top:8px}.c small.dt{color:var(--acc);font-size:13px}.c a{color:var(--acc);font-size:14px;margin-right:14px}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.dl{display:inline-block;margin-top:12px;color:var(--acc);text-decoration:none;font-weight:700;font-size:14px}.dl:hover{text-decoration:underline}
+.tl{border-left:2px solid var(--line);padding-left:22px}.tl div{margin-bottom:26px}.tl small{color:var(--acc)}.tl p,.tl span{color:var(--mut)}
+q{display:block;font:24px/1.4 'Instrument Serif',serif}.c q+p{margin-top:8px}
+form{display:grid;gap:12px;max-width:520px}
+input,textarea{background:var(--card);border:1px solid var(--line);color:var(--ink);padding:12px;border-radius:10px;font:inherit}
+.soc{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+footer{padding:36px 0;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+#maint{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:30px;background:var(--bg);z-index:99}
+#maint[hidden]{display:none}#maint h1{font-size:56px}#maint p{color:var(--mut);margin-top:12px}
+figure{position:relative}.note{position:absolute;left:-14px;bottom:22px;background:var(--card);border:1px solid var(--line);padding:0 12px;border-radius:6px;font:600 24px Caveat,cursive;transform:rotate(-3deg)}
+.thumb{display:block;width:calc(100% + 44px);margin:-22px -22px 14px;aspect-ratio:16/9;object-fit:cover;border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
+@media(max-width:700px){.hero .w{grid-template-columns:1fr}.hero img{max-width:220px;order:-1}nav div a.h{display:none}}
+</style></head>
+<body>
+<script>document.documentElement.dataset.t=localStorage.t||"light"</script>
+<div id="maint" hidden><div><h1>Under maintenance</h1><p id="mmsg"></p></div></div>
+<nav><div class="w"><b id="nm"></b><div>
+<a class="h" href="#projects">Projects</a><a class="h" href="#about">About</a><a class="h" href="#skills">Skills</a><a class="h" href="#experience">Experience</a><a class="h" href="#notes">Notes</a><a href="#contact">Contact</a>
+<button class="ic" id="th" aria-label="Toggle theme">◐</button></div></div></nav>
+
+<header class="hero"><div class="w"><div>
+<h1><span id="gr"></span> <i id="h1"></i></h1><div class="role" id="role"></div><p class="tag" id="tag"></p>
+<a class="btn" id="cta" href="#contact" data-track="hero-contact">Say hello</a><a class="btn o" id="res" hidden data-track="resume" target="_blank" rel="noopener">My resume</a>
+</div><figure><img id="ph" alt="Portrait of Balashekar"><figcaption class="note">that's me</figcaption></figure></div></header>
+
+<section class="s" id="projects"><div class="w"><h2 id="t_projects">Things I've made</h2><div class="g" id="pr"></div></div></section>
+<section class="s" id="about"><div class="w"><h2 id="t_about">A bit about me</h2><p class="abt" id="abt"></p></div></section>
+<section class="s" id="skills"><div class="w"><h2 id="t_skills">What I use</h2><div class="g" id="sk"></div></div></section>
+<section class="s" id="experience"><div class="w"><h2 id="t_exp">Experience and education</h2><div class="tl" id="ex"></div></div></section>
+<section class="s" id="notes"><div class="w"><h2 id="t_notes">Notes</h2><div class="g" id="nt"></div></div></section>
+<section class="s" id="certs"><div class="w"><h2 id="t_certs">Certifications</h2><div class="g" id="ce"></div></div></section>
+<section class="s" id="tes"><div class="w"><h2 id="t_testi">Kind words</h2><div class="g" id="te"></div></div></section>
+<section class="s" id="contact"><div class="w"><h2 id="t_contact">Say hello</h2><p id="ci" style="color:var(--mut);margin:-14px 0 22px;max-width:480px">Have an internship, a project or just a question? Write to me. I read every message.</p>
+<form id="f"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="4" placeholder="What's on your mind?" required></textarea>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="btn" style="margin:0" id="sb">Send</button><span id="fs"></span></form>
+<div class="soc" id="soc"></div></div></section>
+<footer>© <span id="fn"></span> <span id="ft"></span></footer>
+
+<script type="module">
+import {db,DEFAULTS} from "./firebase-config.js";
+import * as CFG from "./firebase-config.js";
+import {doc,getDoc,onSnapshot,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let track=true;
+const log=(c,o)=>track&&addDoc(collection(db,c),{...o,ts:serverTimestamp()}).catch(()=>{});
+// Photos uploaded from admin are stored as "img:ID" and loaded from the database
+const imgCache={};
+const resolveImg=u=>{if(!u||!u.startsWith("img:"))return Promise.resolve(u);const id=u.slice(4);return imgCache[id]||(imgCache[id]=getDoc(doc(db,"images",id)).then(x=>x.exists()?x.data().data:"").catch(()=>""))};
+const hydrate=()=>document.querySelectorAll("img[data-src]").forEach(async i=>{const u=await resolveImg(i.dataset.src);if(u&&i.getAttribute("src")!==u)i.src=u});
+const chips=t=>{const a=String(t||"").split(",").map(x=>x.trim()).filter(Boolean);return a.length?`<div class="tech">${a.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""};
+const thumb=p=>{const m=(p.media||[]).find(x=>x.type=="image"&&x.url);return m?`<img class="thumb" data-src="${esc(m.url)}" alt="" loading="lazy">`:""};
+function applyExtras(d){
+  const L=Object.fromEntries(Object.entries(DEFAULTS.labels).map(([k,v])=>[k,(d.labels||{})[k]||v])),st={...DEFAULTS.settings,...d.settings};
+  track=st.tracking!==false;
+  $("#gr").textContent=L.greet;$("#cta").textContent=L.cta;$("#res").textContent=L.resume;$("#sb").textContent=L.send;$("#ci").textContent=L.contactIntro;$("#ft").textContent=L.footer;
+  [["t_about","aboutT"],["t_skills","skillsT"],["t_projects","projectsT"],["t_exp","expT"],["t_certs","certsT"],["t_testi","testiT"],["t_notes","notesT"],["t_contact","contactT"]].forEach(([i,k])=>$("#"+i).textContent=L[k]);
+  const root=document.documentElement;if(st.accent)root.style.setProperty("--acc",st.accent);else root.style.removeProperty("--acc");
+  if(!localStorage.t&&st.theme)root.dataset.t=st.theme;
+  [["skills","skills"],["projects","projects"],["experience","experience"],["certs","certs"],["notes","notes"],["testimonials","tes"]].forEach(([k,id])=>{const off=!!(st.hide||{})[k];if(off)$("#"+id).hidden=true;});document.querySelectorAll("nav a.h").forEach(a=>{const sc=document.querySelector(a.hash);a.style.display=sc&&sc.hidden?"none":""});
+  hydrate();
+}
+const list=(id,arr,fn)=>{const el=$(id);el.innerHTML=(arr||[]).map(fn).join("");el.closest("section").hidden=!(arr||[]).length};
+const lnk=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener" data-track="${esc(t)}">${t}</a>`:"";
+function render(d){
+  d={...DEFAULTS,...d};d.contact={...DEFAULTS.contact,...d.contact};const m=d.maintenance||{};
+  $("#maint").hidden=!m.on;document.body.classList.toggle("locked",!!m.on);$("#mmsg").textContent=m.message||"";
+  document.title=d.name+" | Portfolio";$("#nm").textContent=$("#fn").textContent=d.name;$("#h1").textContent=d.name;
+  $("#role").textContent=d.role;$("#tag").textContent=d.tagline;$("#ph").dataset.src=d.photo||"profile.jpg";$("#abt").textContent=d.about;
+  const r=$("#res");r.hidden=!d.contact.resume;r.href=d.contact.resume||"#";
+  const slug=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+  list("#sk",d.skills,s=>`<div class="c"><b>${esc(s.name)}</b><div class="bar"><i style="width:${+s.level||0}%"></i></div>${(s.story||(s.media||[]).length)?`<a class="dl" href="skill.html?id=${esc(s.slug||slug(s.name))}" data-track="skill-${esc(s.name)}">How I learned this</a>`:""}</div>`);
+  list("#pr",d.projects,p=>`<div class="c">${thumb(p)}<h3>${esc(p.title)}</h3>${chips(p.tech)}<p>${esc(p.desc)}</p>${p.result?`<p class="res"><b>Result:</b> ${esc(p.result)}</p>`:""}<div style="margin-top:12px">${lnk(p.live,"Live")}${lnk(p.github,"Code")}</div>${(p.story||(p.media||[]).length)?`<a class="dl" href="project.html?id=${esc(p.slug||slug(p.title))}" data-track="project-${esc(p.title)}">More about this project</a>`:""}</div>`);
+  list("#ex",d.experience,e=>`<div><small>${esc(e.period)}</small><h3>${esc(e.title)}</h3><span>${esc(e.org)}</span><p>${esc(e.desc)}</p></div>`);
+  list("#nt",d.notes,n=>`<div class="c"><small class="dt">${esc(n.date)}</small><h3>${esc(n.title)}</h3><p style="white-space:pre-line">${esc(n.text)}</p>${n.link?`<a href="${esc(n.link)}" target="_blank" rel="noopener" data-track="note-${esc(n.title)}">Read more</a>`:""}</div>`);
+  list("#ce",d.certs,c=>`<div class="c"><b>${esc(c.title)}</b><p>${esc(c.org)} · ${esc(c.year)}</p>${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener" data-track="cert-${esc(c.title)}">View certificate</a>`:""}</div>`);
+  list("#te",d.testimonials,t=>`<div class="c"><q>${esc(t.text)}</q><p>${esc(t.author)}</p></div>`);
+  const c=d.contact;$("#soc").innerHTML=[["Email","mailto:"+c.email],["Phone","tel:"+c.phone],["GitHub",c.github],["LinkedIn",c.linkedin],["Instagram",c.instagram],["X",c.twitter],["YouTube",c.youtube],["Website",c.website]].filter(x=>x[1]&&x[1]!="mailto:"&&x[1]!="tel:").map(x=>`<a href="${esc(x[1])}" data-track="${x[0]}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
+  applyExtras(d);
+}
+render({});
+// Live content: updates instantly when you save in admin (no reload needed)
+onSnapshot(doc(db,"site","content"),s=>render(s.exists()?s.data():{}),()=>{});
+
+// Theme
+const t=localStorage.t||"light";document.body.dataset.t=t;document.documentElement.dataset.t=t;
+$("#th").onclick=()=>{const n=document.documentElement.dataset.t=="light"?"dark":"light";document.documentElement.dataset.t=n;localStorage.t=n};
+
+// Click tracking
+document.addEventListener("click",e=>{const a=e.target.closest("[data-track]");if(a)log("events",{type:"click",label:a.dataset.track})});
+
+// Contact form: saved to admin > Leads AND emailed to you (Web3Forms)
+// Add ?debug to the site address to see exactly what happened.
+$("#f").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),fs=$("#fs"),btn=e.target.querySelector("button"),dbg=/debug/.test(location.search);
+  if(f.get("website"))return;
+  if(Date.now()-(+sessionStorage.last||0)<2e4){fs.textContent="Please wait a few seconds before sending another message.";return}
+  const o={name:String(f.get("name")).trim().slice(0,80),email:String(f.get("email")).trim().slice(0,120),message:String(f.get("message")).trim().slice(0,1500)};
+  btn.disabled=true;fs.textContent="Sending…";let why="";
+  const saved=addDoc(collection(db,"leads"),{...o,ts:serverTimestamp()}).then(()=>true).catch(er=>{why+=" [database: "+(er.code||er.message)+"]";console.error(er);return false});
+  const mailed=fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CFG.EMAIL_KEY,subject:"New message from your portfolio",from_name:"Portfolio site",name:o.name,email:o.email,replyto:o.email,message:o.message})})
+    .then(r=>r.json()).then(j=>{if(!j.success)why+=" [email: "+j.message+"]";return !!j.success}).catch(er=>{why+=" [email: "+er.message+"]";console.error(er);return false});
+  const [a,b]=await Promise.all([saved,mailed]);
+  if(a||b){sessionStorage.last=Date.now();e.target.reset();fs.textContent="Sent! I'll get back to you soon."+(dbg?" saved="+a+" emailed="+b+why:"")}
+  else fs.textContent="Couldn't send. Please email me directly."+(dbg?why:"");
+  btn.disabled=false};
+
+// Visit tracking (once per session)
+(async()=>{if(sessionStorage.v||localStorage.noTrack)return;sessionStorage.v=1;await new Promise(r=>setTimeout(r,1500));if(!track)return;let g={};
+  try{g=await (await fetch("https://ipapi.co/json/")).json()}catch{}
+  const ua=navigator.userAgent,ret=!!localStorage.vid;localStorage.vid=localStorage.vid||Math.random().toString(36).slice(2);
+  log("visits",{country:g.country_name||"Unknown",city:g.city||"",vid:localStorage.vid,returning:ret,referrer:document.referrer||"Direct",
+    browser:/edg/i.test(ua)?"Edge":/chrome/i.test(ua)?"Chrome":/firefox/i.test(ua)?"Firefox":/safari/i.test(ua)?"Safari":"Other",
+    device:/ipad|tablet/i.test(ua)?"Tablet":/mobile|android|iphone/i.test(ua)?"Mobile":"Desktop",screen:innerWidth+"x"+innerHeight})})();
+
+</script></body></html>

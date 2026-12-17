@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-t=light]{--bg:#f6f1e7;--card:#fffdf8;--ink:#1c1b19;--mut:#5f5b53;--acc:#a85708;--line:#ddd5c4;--on:#ffffff;color-scheme:light}
+[data-t=dark]{--bg:#13110f;--card:#1c1a17;--ink:#f3ede2;--mut:#bdb6a9;--acc:#f5b84c;--line:#38332c;--on:#1a1206;color-scheme:dark}
+::selection{background:var(--acc);color:var(--on)}input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.7 'Space Grotesk',sans-serif}
+h1,h2{font-family:'Instrument Serif',serif;font-weight:400;line-height:1.15}
+a{color:inherit}.w{max-width:720px;margin:auto;padding:20px 20px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.ic{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:34px;height:34px;font-size:17px;cursor:pointer}.ic:hover{border-color:var(--acc);color:var(--acc)}
+.back{color:var(--acc);text-decoration:none;font-weight:700;display:inline-block}
+h1{font-size:clamp(36px,6vw,56px)}.bar{height:6px;background:var(--line);border-radius:9px;margin:16px 0 30px;max-width:300px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.story{white-space:pre-line;color:var(--mut);font-size:17px;margin-bottom:20px}
+.media{display:grid;gap:14px}.media img,.media video{width:100%;border-radius:14px;border:1px solid var(--line)}
+.media iframe{width:100%;border:1px solid var(--line);border-radius:14px;aspect-ratio:16/9}
+.media .ig iframe{aspect-ratio:auto;min-height:600px}
+.cap{color:var(--mut);font-size:13px;margin-top:6px}
+.btn{display:inline-block;margin-top:8px;padding:11px 22px;border-radius:99px;background:var(--acc);color:var(--on);text-decoration:none;font-weight:700}
+.empty{color:var(--mut)}
+.story,.desc{overflow-wrap:anywhere}@media(max-width:560px){.w{padding:14px 14px 28px}.media .ig iframe{min-height:480px}}
+</style></head>
+<body>
+<script>document.documentElement.dataset.t=localStorage.t||"light"</script><div class="w">
+<div class="top"><a class="back" href="index.html#skills">← Back to portfolio</a><button class="ic" id="th" type="button" aria-label="Switch theme">☾</button></div>
+<h1 id="t">Loading…</h1><div class="bar" id="bw" hidden><i id="bi"></i></div>
+<p class="story" id="story"></p>
+<div class="media" id="media"></div>
+</div>
+<script type="module">
+import {db} from "./firebase-config.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const $=s=>document.querySelector(s),esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
+const resolveImg=async u=>{if(!u||!u.startsWith("img:"))return u;try{const x=await getDoc(doc(db,"images",u.slice(4)));return x.exists()?x.data().data:""}catch{return ""}};
+const hydrate=()=>document.querySelectorAll("img[data-src]").forEach(async i=>{const u=await resolveImg(i.dataset.src);if(u)i.src=u});
+const id=new URLSearchParams(location.search).get("id");
+function ytId(u){const m=(u||"").match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/);return m?m[1]:null}
+function mediaCard(m){
+  if(m.type=="image")return `<div><img data-src="${esc(m.url)}" alt=""></div>`;
+  if(m.type=="video")return `<div><video src="${esc(m.url)}" controls></video></div>`;
+  if(m.type=="youtube"){const y=ytId(m.url);return y?`<div><iframe src="https://www.youtube-nocookie.com/embed/${y}" allowfullscreen title="video"></iframe></div>`:""}
+  if(m.type=="instagram")return `<div class="ig"><iframe src="${esc(m.url).replace(/\/$/,"")}/embed" allowfullscreen title="Instagram post"></iframe></div>`;
+  return `<div><a class="btn" href="${esc(m.url)}" target="_blank" rel="noopener">View</a></div>`;
+}
+(async()=>{
+  const s=await getDoc(doc(db,"site","content"));
+  const d=s.exists()?s.data():{};if(/^#[0-9a-f]{6}$/i.test(d.settings?.accent))document.documentElement.style.setProperty("--acc",d.settings.accent);
+  const item=(d.skills||[]).find(x=>(x.slug||slug(x.name))===id);
+  if(!item){$("#t").textContent="Skill not found";$("#story").innerHTML='<span class="empty">This skill page doesn\'t exist or was removed.</span>';return}
+  document.title=item.name+" | Skill";$("#t").textContent=item.name;
+  if(item.level){$("#bw").hidden=false;$("#bi").style.width=(+item.level||0)+"%"}
+  $("#story").textContent=item.story||"";
+  const media=item.media||[];
+  $("#media").innerHTML=media.length?media.map(m=>mediaCard(m)+(m.caption?`<p class="cap">${esc(m.caption)}</p>`:"")).join(""):(item.story?"":'<span class="empty">No photos or videos added yet.</span>');
+hydrate();
+})();
+</script>
+<script>(function(){var b=document.getElementById("th"),h=document.documentElement;function s(t,v){h.dataset.t=t;if(v)localStorage.t=t;b.textContent=t=="dark"?"\u2600":"\u263E";b.title="Switch to "+(t=="dark"?"light":"dark")+" theme"}s(localStorage.t||h.dataset.t||"light");b.onclick=function(){s(h.dataset.t=="dark"?"light":"dark",1)}})()</script></body></html>
